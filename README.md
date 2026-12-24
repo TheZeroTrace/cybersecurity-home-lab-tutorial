@@ -2,8 +2,6 @@
 
 A beginner-friendly, hands-on guide to building a cybersecurity home lab using Oracle VirtualBox on a Windows host computer.
 
-Learn. Explore. Secure.
-
 ---
 
 ## About This Project
