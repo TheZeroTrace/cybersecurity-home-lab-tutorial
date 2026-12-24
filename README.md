@@ -113,12 +113,4 @@ Metasploitable 2 is intentionally vulnerable and must remain isolated from produ
 
 Only test systems you own or have explicit permission to assess.
 
----
 
-## ZeroTrace
-
-**Every trace tells a story.**
-
-Learn. Explore. Secure.
-
-*Documenting the journey, one lab at a time.*
