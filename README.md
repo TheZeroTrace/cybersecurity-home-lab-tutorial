@@ -88,10 +88,6 @@ Follow the tutorial in order:
 
 Download software from official sources.
 
-## Screenshots
-
-Screenshots of the completed lab and testing results will be added to the `screenshots/` folder as the project progresses.
-
 ## Learning Objectives
 
 Through this project, I aim to develop practical skills in:
