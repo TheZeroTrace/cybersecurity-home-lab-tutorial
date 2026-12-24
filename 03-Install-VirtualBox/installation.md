@@ -1,90 +1,116 @@
-# Installing Oracle VirtualBox on Linux
+# Installing Oracle VirtualBox on Windows
 
 ## 1. Introduction
 
-Oracle VirtualBox is a virtualization platform that allows us to run multiple operating systems as virtual machines on one physical computer.
+Oracle VirtualBox is a free virtualization platform that allows you to run multiple operating systems as virtual machines on your computer.
 
-We will use VirtualBox to run Kali Linux, Windows, Ubuntu, and Metasploitable 2.
+In this tutorial, we will install VirtualBox on a Windows host computer.
+
+We will use it to run:
+
+- Kali Linux
+- Windows
+- Ubuntu
+- Metasploitable 2
 
 ## 2. Download VirtualBox
 
-Visit the official VirtualBox download page:
+1. Open your web browser.
+2. Visit the official VirtualBox download page:
 
-https://www.virtualbox.org/wiki/Downloads
+   https://www.virtualbox.org/wiki/Downloads
 
-Select the Linux distribution that matches your host operating system.
+3. Find the Windows hosts section.
+4. Download the Windows installer.
 
-Follow the official installation instructions for your distribution.
+Always download VirtualBox from the official website.
 
 ## 3. Install VirtualBox
 
-For Ubuntu or Debian-based Linux distributions, you can install VirtualBox from the package manager:
+1. Locate the downloaded installer.
+2. Double-click the installer.
+3. If Windows asks for permission, select Yes.
+4. Follow the installation wizard.
+5. Keep the default installation options unless you have a reason to change them.
+6. Click Install.
+7. Wait for the installation to finish.
+8. Click Finish.
 
-```bash
-sudo apt update
-sudo apt install virtualbox
-```
+**Note:** The installer may temporarily interrupt network connectivity while installing network components.
 
-Enter your password when prompted.
+## 4. Launch VirtualBox
 
-**Note:** These commands apply to Ubuntu and Debian-based distributions. Other Linux distributions use different package managers.
+1. Open the Windows Start menu.
+2. Search for Oracle VirtualBox.
+3. Click the application to launch it.
 
-## 4. Verify the Installation
+You should see the VirtualBox Manager window.
 
-After installation, open a terminal and run:
+## 5. Verify the Installation
 
-```bash
+Open Command Prompt or PowerShell.
+
+Run:
+
+```powershell
 VBoxManage --version
 ```
 
-If VirtualBox is installed correctly, the command should display its version number.
+If the command is not recognized, VirtualBox may not be in your system PATH. You can also verify the installation by opening VirtualBox Manager and checking Help → About VirtualBox.
 
-You can also launch VirtualBox from your applications menu.
+## 6. Check Hardware Virtualization
 
-## 5. Open VirtualBox
+Virtual machines work best when hardware virtualization is available.
 
-Start VirtualBox and familiarize yourself with the main interface.
+To check:
 
-You should see options to:
+1. Press Ctrl + Shift + Esc to open Task Manager.
+2. Select Performance.
+3. Click CPU.
+4. Find the Virtualization status.
 
-- Create a new virtual machine.
-- Configure virtual machine settings.
-- Start and stop virtual machines.
-- Manage virtual storage.
+It should display Enabled.
 
-## 6. Important Settings
+If it is disabled, you may need to enable Intel VT-x or AMD-V in your computer's BIOS/UEFI settings.
 
-Before creating virtual machines, check the following:
+## 7. Important Configuration Notes
 
-- Hardware virtualization is enabled if required.
-- Your computer has enough available RAM.
-- You have enough free disk space.
-- VirtualBox is working correctly.
+Our host computer has 8 GB RAM.
 
-With an 8 GB host computer, avoid running too many virtual machines simultaneously.
+To avoid slowing down Windows:
 
-## 7. Troubleshooting
+- Start with one or two virtual machines at a time.
+- Avoid allocating all available memory to virtual machines.
+- Keep sufficient resources for Windows.
+- Use snapshots before major lab changes.
 
-### VirtualBox does not open
+## 8. Troubleshooting
 
-Check whether the installation completed successfully.
+### VirtualBox does not install
 
-### VirtualBox cannot use hardware virtualization
+Try running the installer as administrator and check for Windows compatibility issues.
 
-Check your BIOS/UEFI settings for Intel VT-x or AMD-V.
+### VirtualBox cannot start a virtual machine
 
-### Insufficient memory
+Check hardware virtualization and review any Hyper-V or Windows hypervisor compatibility messages.
 
-Close unnecessary applications and run fewer virtual machines.
+### Virtual machines run slowly
+
+Reduce the number of running VMs and check available memory.
 
 ---
 
 ## Installation Checklist
 
-- [ ] Download VirtualBox.
+- [ ] Download VirtualBox for Windows.
 - [ ] Install VirtualBox.
-- [ ] Launch VirtualBox.
-- [ ] Verify the version.
-- [ ] Confirm virtualization is available.
+- [ ] Launch VirtualBox Manager.
+- [ ] Verify the installation.
+- [ ] Check hardware virtualization.
 
-**Next:** Installing Kali Linux.
+**Next:** Installing Kali Linux in VirtualBox.
+
+## References
+
+- https://www.virtualbox.org/wiki/Downloads
+- https://www.virtualbox.org/manual/
