@@ -1,0 +1,36 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Windows temporary files
+*.tmp
+*.temp
+*.log
+
+# Virtual machine files
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.vbox-prev
+*.sav
+
+# VirtualBox logs
+VBox.log
+VBox.log.*
+
+# Backup files
+*.bak
+*.old
+*~
+
+# Editor and IDE files
+.vscode/
+.idea/
+
+# Python cache files
+__pycache__/
+*.py[cod]
