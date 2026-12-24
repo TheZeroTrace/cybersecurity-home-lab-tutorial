@@ -4,17 +4,17 @@ Before building the cybersecurity home lab, make sure your computer meets the ba
 
 ## 1. Host Computer Requirements
 
-This tutorial uses a Linux host computer.
+This tutorial uses a Windows host computer with Oracle VirtualBox installed.
 
-| Component | Recommended |
+| Component | Requirement |
 |---|---|
-| Operating System | Linux |
+| Operating System | Windows 10 or Windows 11 |
 | RAM | 8 GB minimum; 16 GB preferred |
-| Processor | 64-bit CPU with virtualization support |
-| Storage | 80 GB or more of available space |
+| Processor | 64-bit CPU |
 | Virtualization | Intel VT-x or AMD-V enabled |
+| Storage | 80 GB or more of available space |
 
-**Note:** With 8 GB RAM, run only one or two virtual machines at a time. Windows may require additional resources.
+**Note:** With 8 GB RAM, run only one or two virtual machines at a time. Windows virtual machines may require additional resources.
 
 ## 2. Software Requirements
 
@@ -22,7 +22,7 @@ We will use the following tools:
 
 | Software | Purpose |
 |---|---|
-| Oracle VirtualBox | Runs virtual machines |
+| Oracle VirtualBox | Runs virtual machines on Windows |
 | Kali Linux | Security testing and networking tools |
 | Windows | Windows administration and security |
 | Ubuntu | Linux administration and networking |
@@ -30,7 +30,7 @@ We will use the following tools:
 
 ## 3. Download Links
 
-Always download software from official sources.
+Download software from official sources:
 
 - [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 - [Kali Linux](https://www.kali.org/get-kali/)
@@ -38,22 +38,25 @@ Always download software from official sources.
 - [Ubuntu](https://ubuntu.com/download)
 - [Metasploitable 2](https://sourceforge.net/projects/metasploitable/)
 
+For VirtualBox, select the Windows hosts download.
+
 ## 4. Before You Begin
 
 Make sure you have:
 
+- A working Windows computer.
 - A stable internet connection.
-- Enough free disk space.
-- Virtualization enabled in your computer's BIOS/UEFI if required.
+- Enough available storage.
+- Hardware virtualization enabled if required.
 - Downloaded installation files.
-- A basic understanding of how to use your Linux desktop.
+- Administrator access to install software.
 
-## 5. Important Note
+## 5. Important Security Note
 
-Metasploitable 2 is intentionally vulnerable. It must remain isolated from your home network and the public internet.
+Metasploitable 2 is intentionally vulnerable.
 
-We will configure a dedicated VirtualBox Internal Network for our lab in a later section.
+It must remain on an isolated VirtualBox Internal Network. Never connect it to your home network using Bridged Networking or expose it to the public internet.
 
 ---
 
-**Next:** Installing Oracle VirtualBox.
+**Next:** Installing Oracle VirtualBox on Windows.
