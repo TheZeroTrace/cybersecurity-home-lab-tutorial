@@ -1,172 +1,126 @@
-# Cybersecurity Home Lab Tutorial
+# ZeroTrace | Cybersecurity Home Lab Tutorial
 
-**Learn. Explore. Secure.**
+**Every trace tells a story.**
 
-A beginner-friendly, step-by-step tutorial for building a cybersecurity home lab using VirtualBox, Kali Linux, Windows, Ubuntu, and Metasploitable 2.
+A beginner-friendly, hands-on guide to building a cybersecurity home lab using Oracle VirtualBox on a Windows host computer.
 
-This project documents my journey of building a practical cybersecurity lab while learning about operating systems, networking, and vulnerability assessment.
-
----
-
-## Table of Contents
-
-1. [Introduction](#introduction)
-2. [Lab Overview](#lab-overview)
-3. [System Requirements](#system-requirements)
-4. [Tools and Downloads](#tools-and-downloads)
-5. [Installation Guides](#installation-guides)
-6. [Network Configuration](#network-configuration)
-7. [Testing the Lab](#testing-the-lab)
-8. [Safety and Security](#safety-and-security)
-9. [Troubleshooting](#troubleshooting)
-10. [Project Progress](#project-progress)
+Learn. Explore. Secure.
 
 ---
 
-## 1. Introduction
+## About This Project
 
-A cybersecurity home lab is a controlled environment where you can practice technical skills, explore security concepts, and learn how computer systems and networks work.
+This project documents my journey into cybersecurity through hands-on learning and practical lab exercises.
 
-In this tutorial, I'll demonstrate how to build a virtual lab using free and commonly available tools.
+The goal is to build an isolated virtual environment where I can explore:
 
-The goal is to create a beginner-friendly environment for hands-on cybersecurity learning.
+- Linux fundamentals
+- Windows administration
+- Networking concepts
+- Virtual machines
+- Vulnerability assessment
+- Basic security testing
 
-## 2. Lab Overview
+This repository is also a learning log that I will continue improving as I gain practical experience.
 
-The lab will contain five main components:
+## Lab Environment
 
-| Component | Purpose |
+The physical host computer runs Windows with Oracle VirtualBox installed.
+
+The planned virtual machines are:
+
+| Virtual Machine | Purpose |
 |---|---|
-| VirtualBox | Runs the virtual machines |
-| Kali Linux | Security testing and network tools |
+| Kali Linux | Security testing and networking tools |
 | Windows | Windows administration and security |
 | Ubuntu | Linux administration and networking |
-| Metasploitable 2 | Intentionally vulnerable practice target |
+| Metasploitable 2 | Vulnerability assessment practice |
 
-### Lab Architecture
+## Hardware
 
-The planned lab will connect the virtual machines through an isolated VirtualBox network.
+| Component | Specification |
+|---|---|
+| Host OS | Windows 10 or Windows 11 |
+| RAM | 8 GB available; 16 GB preferred |
+| Hypervisor | Oracle VirtualBox |
+| Storage | 80 GB or more of available space recommended |
 
-**Planned network:** `CYBERLAB`
+**Performance note:** With 8 GB of host RAM, run only one or two virtual machines at a time. Windows 11 guest requirements may make it difficult to run alongside other VMs.
 
-| Machine | Planned IP address |
+## Lab Network Design
+
+The planned isolated lab network is:
+
+| Machine | Planned IP |
 |---|---|
 | Kali Linux | 192.168.77.10 |
 | Metasploitable 2 | 192.168.77.20 |
 | Windows | 192.168.77.30 |
 | Ubuntu | 192.168.77.40 |
 
-These are planned static addresses, not confirmed configurations. We'll verify them during setup.
+Network name: `CYBERLAB`
 
-## 3. System Requirements
+Subnet: `192.168.77.0/24`
 
-### Host Computer
+These are planned addresses, not verified results. They must be configured on each virtual machine.
 
-- Linux host operating system
-- 8 GB RAM
-- VirtualBox installed
-- Sufficient free disk space
-- Internet connection for downloading software
+**Safety:** Metasploitable 2 is intentionally vulnerable. Keep it on a VirtualBox Internal Network. Never connect it to a bridged network or expose it to the public internet.
 
-**Important:** With 8 GB of RAM, running all virtual machines simultaneously may not be practical. Start with one or two VMs at a time. More memory, such as 16 GB, is recommended for a smoother experience.
+## Tutorial Chapters
 
-## 4. Tools and Downloads
+Follow the tutorial in order:
 
-Download software from official sources:
+1. [Introduction](01-Introduction/introduction.md)
+2. [System Requirements](02-Requirements/requirements.md)
+3. [Install VirtualBox on Windows](03-Install-VirtualBox/installation.md)
+4. [Install Kali Linux](04-Install-Kali/installation.md)
+5. [Install Windows](05-Install-Windows/installation.md)
+6. [Install Ubuntu](06-Install-Ubuntu/installation.md)
+7. [Install Metasploitable 2](07-Install-Metasploitable/installation.md)
+8. [Configure the Lab Network](08-Network-Setup/network-setup.md)
+9. [Test the Lab](09-Test-The-Lab/testing.md)
 
-| Tool | Download |
-|---|---|
-| VirtualBox | https://www.virtualbox.org/wiki/Downloads |
-| Kali Linux | https://www.kali.org/get-kali/ |
-| Windows | https://www.microsoft.com/software-download/ |
-| Ubuntu | https://ubuntu.com/download |
-| Metasploitable 2 | https://sourceforge.net/projects/metasploitable/ |
+## Tools and Downloads
 
-Check each operating system's requirements and licensing terms before installation.
+- [Oracle VirtualBox](https://www.virtualbox.org/wiki/Downloads)
+- [Kali Linux](https://www.kali.org/get-kali/)
+- [Windows](https://www.microsoft.com/software-download/)
+- [Ubuntu](https://ubuntu.com/download)
+- [Metasploitable 2](https://sourceforge.net/projects/metasploitable/)
 
-## 5. Installation Guides
+Download software from official sources.
 
-Follow the tutorial folders in order:
+## Screenshots
 
-1. **VirtualBox:** Install and configure the virtualization software.
-2. **Kali Linux:** Create your security testing virtual machine.
-3. **Windows:** Set up a Windows virtual machine.
-4. **Ubuntu:** Install your Linux virtual machine.
-5. **Metasploitable 2:** Set up the intentionally vulnerable practice target.
+Screenshots of the completed lab and testing results will be added to the `screenshots/` folder as the project progresses.
 
-Each installation guide will include instructions, screenshots, and troubleshooting notes.
+## Learning Objectives
 
-## 6. Network Configuration
+Through this project, I aim to develop practical skills in:
 
-The virtual machines will use a VirtualBox **Internal Network** named `CYBERLAB`.
+- Virtualization and lab setup
+- Linux command-line operations
+- Windows system administration
+- TCP/IP networking
+- Network discovery
+- Service identification
+- Basic vulnerability assessment
+- Security documentation
 
-This allows the lab machines to communicate with each other without directly exposing the vulnerable target to the host's normal network.
+## Disclaimer
 
-We'll configure and verify the IP addresses during this stage.
+This lab is intended for education and authorized security testing only.
 
-## 7. Testing the Lab
+Metasploitable 2 is intentionally vulnerable and must remain isolated from production systems, home networks, and the public internet.
 
-Once the network is configured, we'll perform basic connectivity and network discovery tests.
-
-Example connectivity test from Kali:
-
-```bash
-ping 192.168.77.20
-```
-
-Example service discovery against the Metasploitable 2 lab machine:
-
-```bash
-nmap -sV 192.168.77.20
-```
-
-These tests must only be performed against machines you own or have explicit permission to test.
-
-## 8. Safety and Security
-
-**Important lab safety rules:**
-
-- Keep Metasploitable 2 on an isolated Internal Network.
-- Never use Bridged Networking for Metasploitable 2.
-- Never expose vulnerable virtual machines to the public internet.
-- Only scan systems you own or have permission to assess.
-- Use snapshots before experimenting with configurations.
-- Keep your host operating system secure and updated.
-
-The isolated network is intended for lab communication, not internet access.
-
-## 9. Troubleshooting
-
-A dedicated troubleshooting guide will cover common problems, including:
-
-- Virtual machine startup errors
-- Insufficient memory
-- Network connectivity issues
-- Incorrect IP configuration
-- Operating system installation problems
-
-## 10. Project Progress
-
-This tutorial is being developed step by step.
-
-- [ ] Install VirtualBox
-- [ ] Install Kali Linux
-- [ ] Install Windows
-- [ ] Install Ubuntu
-- [ ] Install Metasploitable 2
-- [ ] Configure the isolated lab network
-- [ ] Test connectivity
-- [ ] Document the completed lab
+Only test systems you own or have explicit permission to assess.
 
 ---
 
-## About ZeroTrace
+## ZeroTrace
 
-ZeroTrace is a cybersecurity learning project focused on hands-on labs, practical experiments, Linux, networking, and security fundamentals.
+**Every trace tells a story.**
 
-The purpose of this repository is to document what I learn and share beginner-friendly instructions that others can follow.
+Learn. Explore. Secure.
 
-**Learn. Explore. Secure.**
-
-*Every trace tells a story.*
-
+*Documenting the journey, one lab at a time.*
