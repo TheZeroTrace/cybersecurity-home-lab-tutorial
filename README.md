@@ -1,6 +1,4 @@
-# ZeroTrace | Cybersecurity Home Lab Tutorial
-
-**Every trace tells a story.**
+# Cybersecurity Home Lab Tutorial
 
 A beginner-friendly, hands-on guide to building a cybersecurity home lab using Oracle VirtualBox on a Windows host computer.
 
